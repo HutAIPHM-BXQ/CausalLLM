@@ -1,0 +1,97 @@
+model:
+  name: "CAUSAL_LLM"
+  kwargs:
+    embed_dim: 128
+    num_heads: 4
+    num_layers: 4
+    ff_mult: 4
+    dropout: 0.1
+    latent_dim: 64
+    num_iv_samples: 3
+    use_cls_for_iv: true
+    temperature: 0.2
+    focal_gamma: 2.0
+    focal_alpha: 1.0
+  
+train:
+  num_epochs: 150
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  seed: 0
+  device: "cuda"
+  num_workers: 12
+  lambdas:
+    recon: 1.0
+    contrastive: 0.85
+
+data:
+  batch_size: 64
+  max_samples_per_class: 1000
+  train:
+    data:
+      - dataset: CWRU
+        path: "/path/to/CWRU" 
+        data_length: 4096
+        sampling_frequency: 12000
+        modalities: [ "DE_time" ]
+        num_modalities: 1
+        window_step: 4096
+        category_list: [ "normal", "inner", "outer", "ball" ]
+        working_conditions:
+          - working_condition: "1"
+            file_list:
+              normal: [ "normal_1" ]
+              inner: [ "IR007_1" ]
+              outer: [ "OR007@6_1"]
+              ball: [ "B007_1"]
+
+      - dataset: CWRU
+        path: "/path/to/CWRU"  
+        data_length: 4096
+        sampling_frequency: 12000
+        modalities: [ "DE_time" ]
+        num_modalities: 1
+        window_step: 4096
+        category_list: [ "normal", "inner", "outer", "ball" ]
+        working_conditions:
+          - working_condition: "2"
+            file_list:
+              normal: [ "normal_2" ]
+              inner: [ "IR007_2" ]
+              outer: [ "OR007@6_2" ]
+              ball: [ "B007_2" ]
+
+      - dataset: CWRU
+        path: "/path/to/CWRU" 
+        data_length: 4096
+        sampling_frequency: 12000
+        modalities: [ "DE_time" ]
+        num_modalities: 1
+        window_step: 4096
+        category_list: [ "normal", "inner", "outer", "ball" ]
+        working_conditions:
+          - working_condition: "3"
+            file_list:
+              normal: [ "normal_3" ]
+              inner: [ "IR007_3" ]
+              outer: [ "OR007@6_3" ]
+              ball: [ "B007_3" ]
+
+  test:
+    data:
+      - dataset: CWRU
+        path: "/path/to/CWRU" 
+        data_length: 4096
+        sampling_frequency: 12000
+        modalities: [ "DE_time" ]
+        num_modalities: 1
+        window_step: 4096
+        category_list: [ "normal", "inner", "outer", "ball" ]
+        working_conditions:
+          - working_condition: "0"
+            file_list:
+              normal: [ "normal_0" ]
+              inner: [ "IR007_0" ]
+              outer: [ "OR007@6_0" ]
+              ball: [ "B007_0" ]
+        
